@@ -1,10 +1,11 @@
-# react-use-voice
+# react-use-voice 🎤
 
-A lightweight React hook for the **Web Speech API** — add voice recognition to any React app in seconds.
+Use the Web Speech API in React without the usual boilerplate.
 
-TypeScript-first · Zero runtime dependencies · Tree-shakeable ESM + CJS
+## Why I built this
+I originally wrote this as internal tooling for a voice-coding experiment. It worked well enough that I stripped out the project-specific logic to share it as a standalone hook.
 
----
+This hook handles the SpeechRecognition lifecycle so you don't have to. It checks for the window object before doing anything, so it won't break your Next.js or Remix builds. If you're on the server or in an unsupported browser, it just returns `supported: false` and stays quiet.
 
 ## Install
 
@@ -52,7 +53,7 @@ function Dictation() {
 |---|---|---|---|
 | `lang` | `string` | `'en-US'` | BCP-47 language tag |
 | `continuous` | `boolean` | `true` | Keep recognising after each utterance |
-| `interimResults` | `boolean` | `true` | Emit partial results while the user is speaking |
+| `interimResults` | `boolean` | `true` | Emit partial results while the user is still speaking |
 | `onResult` | `(transcript: string) => void` | — | Callback fired with each final transcript segment |
 | `onError` | `(error: string) => void` | — | Callback fired on recognition error |
 | `onStart` | `() => void` | — | Callback fired when recognition starts |
@@ -71,13 +72,8 @@ function Dictation() {
 | `stop` | `() => void` | Stop voice recognition |
 | `reset` | `() => void` | Clear transcript, interimTranscript, and error |
 
-## Browser Support
-
-The Web Speech API is supported in **Chromium-based browsers** (Chrome, Edge, Brave, Opera) and **Safari 14.1+**. Firefox does not support `SpeechRecognition` natively. The hook gracefully degrades by returning `supported: false` in unsupported browsers.
-
-## SSR Compatibility
-
-All browser API access is guarded with `typeof window !== 'undefined'`. The hook is fully safe for server-side rendering (Next.js, Remix, etc.) — it will simply return `supported: false` during SSR.
+## Note on support
+This works in Chrome, Edge, and Safari 14.1+. Firefox is still a no-go for this API. The hook gracefully degrades by returning `supported: false` in unsupported browsers.
 
 ## License
 
