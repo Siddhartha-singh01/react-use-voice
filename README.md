@@ -1,4 +1,4 @@
-# react-use-voice 🎤
+# react-use-voice 
 
 Use the Web Speech API in React without the usual boilerplate.
 
